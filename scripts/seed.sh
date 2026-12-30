@@ -78,15 +78,17 @@ else
     info "  dotnet not on PATH — run manually: dotnet run --project backend/src/Core/LearnStack.Hub.Api -- --seed"
 fi
 
-# Demo credentials printed for the operator:
+# Point operators to the import source without reading or printing credentials.
 cat <<EOF
 
-${GREEN}Hub dev demo credentials:${RESET}
+${GREEN}Hub dev demo sign-in:${RESET}
   ─────────────────────────────────────────────────────
   Operator portal: http://localhost:3100 (run: cd frontend && pnpm dev)
   Keycloak realm:  learnstack-hub
   Username:        demo-operator@learnstack.test
-  Password:        demo-dev-secret
+  Initial password source: KEYCLOAK_HUB_DEMO_PASSWORD in the private file
+  selected for the LearnStack Keycloak import. For a rotated account,
+  use its current password. Editing the file does not reset the account.
   Required action: CONFIGURE_TOTP (set up MFA on first login)
   ─────────────────────────────────────────────────────
 
