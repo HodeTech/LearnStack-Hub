@@ -54,10 +54,13 @@ curl -s http://localhost:8080/realms/learnstack-hub/.well-known/openid-configura
 
 ## Demo operator credentials
 
-Loaded from `../LearnStack/infra/keycloak/realms/learnstack-hub.json` at LearnStack core's Keycloak first boot:
+LearnStack creates the operator on first import of the shared Keycloak realm.
 
 - Username: `demo-operator@learnstack.test`
-- Password: `demo-dev-secret`
+- Initial password source is `KEYCLOAK_HUB_DEMO_PASSWORD` in the private file selected
+  for the LearnStack import. For a retained realm, use the current credential.
+  Updating the file does not rotate an existing account. See the
+  [LearnStack Keycloak runbook](https://github.com/HodeTech/LearnStack/blob/main/infra/keycloak/README.md).
 - Required action: `CONFIGURE_TOTP` (set up MFA on first login)
 
 P02c-4 wires the actual OIDC + PKCE BFF integration into the operator portal.
